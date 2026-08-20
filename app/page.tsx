@@ -1,6 +1,7 @@
 "use client";
 
 import { type FormEvent, useEffect, useMemo, useState } from "react";
+import PracticeTools from "./practice-tools";
 
 type Stage = "L1" | "L2" | "L3" | "RAM";
 
@@ -287,7 +288,7 @@ export default function Home() {
         <a className="brand" href="#" aria-label="FretCache home">
           <span className="brand-mark">FC</span>
           <span>FretCache</span>
-          <span className="version">v1.3</span>
+          <span className="version">v1.4</span>
         </a>
         <div className="menu-wrap">
           <button className="icon-button" type="button" aria-label="Open settings" onClick={() => setShowMenu((open) => !open)}>
@@ -333,6 +334,8 @@ export default function Home() {
           <p>{sessionComplete ? "Nice work. Cache warmed." : sessionTotal ? `${sessionTotal - completedCount} left in today's rotation` : "Add an L1 song to begin"}</p>
         </div>
       </section>
+
+      <PracticeTools />
 
       <section className="pipeline" aria-labelledby="pipeline-title">
         <div className="section-heading">

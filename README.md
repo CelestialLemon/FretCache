@@ -13,6 +13,8 @@ from learning to developing to drilling, then into long-term repertoire.
 - RAM library for completed songs
 - Random daily RAM selection
 - Daily practice check-offs and progress
+- Precision metronome with tap tempo and 3/4, 4/4, and 6/8 meters
+- On-device chromatic guitar tuner with standard-tuning reference
 - Mobile-first interface with thumb-friendly controls
 - Cloudflare D1 persistence with per-user data isolation
 - Browser-cache fallback when cloud sync is unavailable
