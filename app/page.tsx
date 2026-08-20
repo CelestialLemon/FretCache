@@ -26,6 +26,7 @@ type StoredState = {
 type SyncStatus = "loading" | "saving" | "saved" | "offline";
 
 const STORAGE_KEY = "fret-cache-v1";
+const LEGACY_STORAGE_KEY = "guitar-ram-v1";
 
 const levelMeta: Record<Exclude<Stage, "RAM">, { label: string; description: string }> = {
   L1: {
@@ -85,7 +86,8 @@ export default function Home() {
     async function loadState() {
       let localState: StoredState | null = null;
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(STORAGE_KEY)
+          ?? localStorage.getItem(LEGACY_STORAGE_KEY);
         if (raw) {
           const stored = JSON.parse(raw) as StoredState;
           const storedSongs = Array.isArray(stored.songs) ? stored.songs : [];
@@ -143,11 +145,12 @@ export default function Home() {
   useEffect(() => {
     if (!hydrated) return;
     localStorage.setItem(STORAGE_KEY, JSON.stringify({ songs, daily } satisfies StoredState));
+    localStorage.removeItem(LEGACY_STORAGE_KEY);
 
     if (!remoteReady) return;
     const controller = new AbortController();
-    setSyncStatus("saving");
     const timer = window.setTimeout(async () => {
+      setSyncStatus("saving");
       try {
         const response = await fetch("/api/state", {
           method: "POST",
@@ -282,9 +285,9 @@ export default function Home() {
     <main className="app-shell">
       <header className="topbar">
         <a className="brand" href="#" aria-label="FretCache home">
-          <span className="brand-mark">GR</span>
+          <span className="brand-mark">FC</span>
           <span>FretCache</span>
-          <span className="version">v1.2</span>
+          <span className="version">v1.3</span>
         </a>
         <div className="menu-wrap">
           <button className="icon-button" type="button" aria-label="Open settings" onClick={() => setShowMenu((open) => !open)}>
@@ -395,7 +398,7 @@ export default function Home() {
         {memorySong ? (
           <>
             <div className="memory-copy">
-              <p className="section-kicker">TODAY'S RAM PULL</p>
+              <p className="section-kicker">TODAY&apos;S RAM PULL</p>
               <h2 id="memory-title">{memorySong.title}</h2>
               <p>{memorySong.artist} · Randomly selected from your repertoire.</p>
               <div className="memory-actions">

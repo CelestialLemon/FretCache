@@ -12,11 +12,20 @@ export const metadata: Metadata = {
     description: "Practice it. Cache it. Keep it playable.",
     type: "website",
     url: "/",
+    images: [
+      {
+        url: "/og.png",
+        width: 1731,
+        height: 909,
+        alt: "FretCache — Practice it. Cache it. Keep it playable.",
+      },
+    ],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "FretCache",
     description: "Practice it. Cache it. Keep it playable.",
+    images: ["/og.png"],
   },
   icons: {
     icon: "/favicon.svg",

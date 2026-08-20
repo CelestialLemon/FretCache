@@ -71,6 +71,16 @@ resources, and access policies are supplied by the hosting platform at runtime.
 - Run a secret scanner before accepting contributions that modify deployment or
   configuration files.
 
+## Source of truth and deployment
+
+The `main` branch of this repository is the canonical source for FretCache.
+Production releases are deployed from a clean copy of the committed tree, with
+hosting identity, access policy, environment variables, and D1 resources added
+only by the hosting platform.
+
+See [docs/deployment.md](docs/deployment.md) for the release workflow and the
+rules that prevent production-only edits from drifting away from GitHub.
+
 ## License
 
 Released under the [MIT License](LICENSE).
